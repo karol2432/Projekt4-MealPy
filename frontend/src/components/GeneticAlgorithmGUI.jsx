@@ -9,11 +9,17 @@ function GeneticAlgorithmGUI() {
   const [crossover, setCrossover] = useState("one_point");
   const [mutation, setMutation] = useState("one_point");
 
+  const [nBits, setNBits] = useState(16);
+  const [eliteSize, setEliteSize] = useState(2);
+  const [useInversion, setUseInversion] = useState(false);
+  const [maximize, setMaximize] = useState(false);
+  const [elapsed, setElapsed] = useState(null);
+
   const [solution, setSolution] = useState(null);
   const [history, setHistory] = useState([]);
 
   const runAlgorithm = async () => {
-    const response = await fetch("http://localhost:5000/run", {
+    const response = await fetch("/run", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -24,12 +30,32 @@ function GeneticAlgorithmGUI() {
         selection,
         crossover,
         mutation,
+        n_bits: nBits,
+        elite_size: eliteSize,
+        use_inversion: useInversion,
+        maximize
       }),
     });
 
     const data = await response.json();
     setSolution(data.solution);
     setHistory(data.history);
+    setElapsed(data.elapsed);
+  };
+
+  const saveResults = () => {
+    const data = {
+      solution,
+      history,
+      elapsed,
+      config: { population, generations, selection, crossover, mutation, nBits, eliteSize, useInversion, maximize }
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "results.json";
+    a.click();
   };
 
   return (
@@ -57,6 +83,7 @@ function GeneticAlgorithmGUI() {
         <select onChange={(e) => setSelection(e.target.value)}>
           <option value="roulette">roulette</option>
           <option value="tournament">tournament</option>
+          <option value="best">best</option> 
         </select>
       </div>
 
@@ -66,6 +93,7 @@ function GeneticAlgorithmGUI() {
           <option value="one_point">one_point</option>
           <option value="two_point">two_point</option>
           <option value="uniform">uniform</option>
+          <option value="granular">granular</option>
         </select>
       </div>
 
@@ -74,7 +102,40 @@ function GeneticAlgorithmGUI() {
         <select onChange={(e) => setMutation(e.target.value)}>
           <option value="one_point">one_point</option>
           <option value="boundary">boundary</option>
+          <option value="two_point">two_point</option>
         </select>
+      </div>
+
+      <div>
+        Bits precision:
+        <input type="number" value={nBits} onChange={(e) => setNBits(Number(e.target.value))} />
+      </div>
+
+      <div>
+        Elite size:
+        <input 
+        type="number" 
+        value={eliteSize} 
+        onChange={(e) => setEliteSize(Number(e.target.value))} 
+        />
+      </div>
+
+      <div>
+        Inversion: 
+        <input 
+        type="checkbox" 
+        checked={useInversion} 
+        onChange={(e) => setUseInversion(e.target.checked)} 
+        />
+      </div>
+
+      <div>
+        Maximize: 
+        <input 
+        type="checkbox" 
+        checked={maximize} 
+        onChange={(e) => setMaximize(e.target.checked)} 
+        />
       </div>
 
       <button onClick={runAlgorithm}>Run</button>
@@ -82,7 +143,8 @@ function GeneticAlgorithmGUI() {
       {solution && (
         <div>
           <h3>Best solution: {solution.join(", ")}</h3>
-
+          {elapsed !== null && <p>Czas obliczeń: {elapsed.toFixed(3)}s</p>}
+          <button onClick={saveResults}>Zapisz wyniki</button>
           <Line
             data={{
               labels: history.map((_, i) => i),
