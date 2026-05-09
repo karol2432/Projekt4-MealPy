@@ -9,11 +9,13 @@ CORS(app)
 def run():
     data=request.json
     solution, history, elapsed=gen_algorithm(n_pop=data.get("population",50), 
-                                    n_bits=data.get("n_bits", 16),
                                     n_gen=data.get("generations",50),
+                                    n_vars=2,
                                     selection_method=data.get("selection","roulette"),
-                                    crossover_method=data.get("crossover","one_point"),
-                                    mutation_method=data.get("mutation","one_point"),
+                                    crossover_method=data.get("crossover", "arithmetic"),
+                                    mutation_method=data.get("mutation", "gauss"),
+                                    alpha=data.get("alpha", 0.5),
+                                    sigma=data.get("sigma", 0.1),
                                     use_inversion=data.get("use_inversion", False),
                                     elite_size=data.get("elite_size", 2),
                                     maximize=data.get("maximize", False)

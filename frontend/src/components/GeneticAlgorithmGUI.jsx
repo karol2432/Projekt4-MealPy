@@ -4,12 +4,16 @@ import Chart from "chart.js/auto";
 
 function GeneticAlgorithmGUI() {
   const [population, setPopulation] = useState(50);
-  const [generations, setGenerations] = useState(50);
+  const [generations, setGenerations] = useState(50)
+  
+  const [sigma, setSigma] = useState(0.1); 
+  const [alpha, setAlpha] = useState(0.5); 
+  const [nVars, setNVars] = useState(2);   
+
   const [selection, setSelection] = useState("roulette");
   const [crossover, setCrossover] = useState("one_point");
   const [mutation, setMutation] = useState("one_point");
 
-  const [nBits, setNBits] = useState(16);
   const [eliteSize, setEliteSize] = useState(2);
   const [useInversion, setUseInversion] = useState(false);
   const [maximize, setMaximize] = useState(false);
@@ -27,10 +31,12 @@ function GeneticAlgorithmGUI() {
       body: JSON.stringify({
         population,
         generations,
+        n_vars: nVars, 
+        alpha,        
+        sigma,         
         selection,
         crossover,
         mutation,
-        n_bits: nBits,
         elite_size: eliteSize,
         use_inversion: useInversion,
         maximize
@@ -48,8 +54,7 @@ function GeneticAlgorithmGUI() {
       solution,
       history,
       elapsed,
-      config: { population, generations, selection, crossover, mutation, nBits, eliteSize, useInversion, maximize }
-    };
+      config: { population, generations, selection, crossover, mutation, nVars, sigma, alpha, eliteSize, useInversion, maximize }    };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -60,6 +65,16 @@ function GeneticAlgorithmGUI() {
 
   return (
     <div>
+
+      <div>
+        Number of Variables:
+        <input 
+          type="number" 
+          value={nVars} 
+          onChange={(e) => setNVars(Number(e.target.value))} 
+        />
+      </div>
+
       <div>
         Population:
         <input
@@ -90,25 +105,37 @@ function GeneticAlgorithmGUI() {
       <div>
         Crossover:
         <select onChange={(e) => setCrossover(e.target.value)}>
-          <option value="one_point">one_point</option>
-          <option value="two_point">two_point</option>
-          <option value="uniform">uniform</option>
-          <option value="granular">granular</option>
+          <option value="arithmetic">arithmetic</option>
+          <option value="average">average</option>
         </select>
+      </div>
+
+      <div>
+        Alpha Parameter (crossover):
+        <input 
+          type="number" 
+          step="0.1" 
+          value={alpha} 
+          onChange={(e) => setAlpha(Number(e.target.value))} 
+        />
       </div>
 
       <div>
         Mutation:
         <select onChange={(e) => setMutation(e.target.value)}>
-          <option value="one_point">one_point</option>
-          <option value="boundary">boundary</option>
-          <option value="two_point">two_point</option>
+          <option value="gauss">gauss</option>
+          <option value="uniform">uniform</option>
         </select>
       </div>
 
       <div>
-        Bits precision:
-        <input type="number" value={nBits} onChange={(e) => setNBits(Number(e.target.value))} />
+        Sigma Parameter (mutation):
+        <input 
+          type="number" 
+          step="0.1" 
+          value={sigma} 
+          onChange={(e) => setSigma(Number(e.target.value))} 
+        />
       </div>
 
       <div>

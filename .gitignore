@@ -4,6 +4,7 @@ __pycache__/
 .vscode/
 .idea/
 results/
+venv_mac/
 
 #Node
 frontend/node_modules/
