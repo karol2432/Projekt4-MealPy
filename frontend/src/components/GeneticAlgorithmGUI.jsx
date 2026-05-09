@@ -4,13 +4,12 @@ import Chart from "chart.js/auto";
 
 const styles = {
  pageWrapper: {
-    // Brak margin i paddingu, który mógłby tworzyć paski
     margin: 0,
     padding: '40px 0', 
     textAlign: 'center',
     minHeight: '100vh',
     width: '100%',
-    backgroundColor: '#1abc9c', // Ten sam kolor morski
+    backgroundColor: '#1abc9c',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -18,18 +17,18 @@ const styles = {
   },
   title: {
     textAlign: 'center',
-    color: '#2e2e4e', // Biały napis będzie super wyglądał na morskim
+    color: '#2e2e4e',
     marginBottom: '20px',
     textTransform: 'uppercase',
     letterSpacing: '2px',
     fontSize: '28px',
-    textShadow: '1px 1px 2px rgba(0,0,0,0.2)' // Lekki cień dla czytelności
+    textShadow: '1px 1px 2px rgba(0,0,0,0.2)'
   },
   container: {
     maxWidth: '900px',
     width: '90%',
     padding: '30px',
-    backgroundColor: '#ffffff', // Biała karta zostaje dla kontrastu
+    backgroundColor: '#ffffff',
     borderRadius: '8px',
     boxShadow: '0 10px 25px rgba(0,0,0,0.2)',
     color: '#333'
