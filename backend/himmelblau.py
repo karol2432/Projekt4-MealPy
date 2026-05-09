@@ -67,6 +67,41 @@ def average_crossover(parent1, parent2):
     child = (p1 + p2) / 2
     return child.tolist(), child.tolist()
 
+#linear crossover
+def linear_crossover(parent1, parent2):
+    p1, p2 = np.array(parent1), np.array(parent2)
+    z = [
+        0.5 * p1 + 0.5 * p2,
+        1.5 * p1 - 0.5 * p2,
+        -0.5 * p1 + 1.5 * p2
+    ]
+    z.sort(key=lambda c: fitness(c.tolist()), reverse=True)
+    return z[0].tolist(), z[1].tolist()
+
+# Mieszające typu alfa
+def blx_alpha_crossover(parent1, parent2, alpha=0.3):
+    child1, child2 = [], []
+    for i in range(len(parent1)):
+        diff = abs(parent1[i] - parent2[i])
+        low = min(parent1[i], parent2[i]) - alpha * diff
+        high = max(parent1[i], parent2[i]) + alpha * diff
+        child1.append(np.random.uniform(low, high))
+        child2.append(np.random.uniform(low, high))
+    return child1, child2
+
+#mieszające typu alfa i beta
+def blx_alpha_beta_crossover(parent1, parent2, alpha=0.3, beta=0.3):
+    child1, child2 = [], []
+    for i in range(len(parent1)):
+        p_min, p_max = (parent1[i], parent2[i]) if parent1[i] < parent2[i] else (parent2[i], parent1[i])
+        diff = p_max - p_min
+        #[p_min - alpha*diff, p_max + beta*diff]
+        low = p_min - alpha * diff
+        high = p_max + beta * diff
+        child1.append(np.random.uniform(low, high))
+        child2.append(np.random.uniform(low, high))
+    return child1, child2
+
 # usunięte: one_point_crossover, two_point_crossover, uniform_crossover, granular_crossover
 
 
@@ -96,7 +131,7 @@ def inversion(chromosome):
 
 
 def gen_algorithm(n_pop=50, n_gen=50, n_vars=2, selection_method="roulette", crossover_method="arithmetic", mutation_method="gauss",
-                  use_inversion=False, elite_size=2, maximize=False, alpha=0.5, sigma=0.1):
+                  use_inversion=False, elite_size=2, maximize=False, alpha=0.5,beta=0.3, sigma=0.1):
     population=initialize_population(n_pop, n_vars)
     best_solution=None
     best_fitness=-np.inf
@@ -126,7 +161,13 @@ def gen_algorithm(n_pop=50, n_gen=50, n_vars=2, selection_method="roulette", cro
 
             #crossover
             if crossover_method == "average":
-                child1, child2 = average_crossover(parent1, parent2)
+                child1, child2 = average_crossover(parent1, parent2)   
+            elif crossover_method == "linear":
+                child1, child2 = linear_crossover(parent1, parent2)
+            elif crossover_method == "blx_alpha":
+                child1, child2 = blx_alpha_crossover(parent1, parent2, alpha)
+            elif crossover_method == "blx_alpha_beta":
+                child1, child2 = blx_alpha_beta_crossover(parent1, parent2, alpha, beta) #alpha jako beta jeśli nie ma osobnego pola
             else: # domyślnie arytmetyczne
                 child1, child2 = arithmetic_crossover(parent1, parent2, alpha)
 

@@ -15,6 +15,7 @@ def run():
                                     crossover_method=data.get("crossover", "arithmetic"),
                                     mutation_method=data.get("mutation", "gauss"),
                                     alpha=data.get("alpha", 0.5),
+                                    beta=data.get("beta", 0.3),
                                     sigma=data.get("sigma", 0.1),
                                     use_inversion=data.get("use_inversion", False),
                                     elite_size=data.get("elite_size", 2),
