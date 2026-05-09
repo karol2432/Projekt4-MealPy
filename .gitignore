@@ -5,6 +5,7 @@ __pycache__/
 .idea/
 results/
 venv_mac/
+.DS_Store
 
 #Node
 frontend/node_modules/
