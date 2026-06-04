@@ -167,7 +167,7 @@ def gen_algorithm(n_pop=50, n_gen=50, n_vars=2, selection_method="roulette", cro
             elif crossover_method == "blx_alpha":
                 child1, child2 = blx_alpha_crossover(parent1, parent2, alpha)
             elif crossover_method == "blx_alpha_beta":
-                child1, child2 = blx_alpha_beta_crossover(parent1, parent2, alpha, beta) #alpha jako beta jeśli nie ma osobnego pola
+                child1, child2 = blx_alpha_beta_crossover(parent1, parent2, alpha, beta) 
             else: # domyślnie arytmetyczne
                 child1, child2 = arithmetic_crossover(parent1, parent2, alpha)
 
